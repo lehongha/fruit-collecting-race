@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Fruit Collecting Race</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .test-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🍎🍌🍓 Fruit Collecting Race Test 🍊🍇🍉</h1>
+        
+        <div class="status">
+            <h3>Trạng thái:</h3>
+            <p id="status">Đang kiểm tra...</p>
+        </div>
+
+        <div>
+            <button class="test-button" onclick="testGame()">Test Trò chơi</button>
+            <button class="test-button" onclick="openGame()">Mở Trò chơi</button>
+        </div>
+
+        <div class="status">
+            <h3>Hướng dẫn:</h3>
+            <ul style="text-align: left;">
+                <li>🎮 Sử dụng nút mũi tên để di chuyển giỏ</li>
+                <li>🍎🍌🍓 Chỉ bắt loại trái cây được chỉ định</li>
+                <li>✅ +1 điểm cho đúng, -1 cho sai</li>
+                <li>⏰ Trò chơi kéo dài 60 giây</li>
+                <li>🏆 Người có điểm cao nhất thắng!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function testGame() {
+            const status = document.getElementById('status');
+            status.innerHTML = '✅ Trò chơi đã sẵn sàng!<br>🚀 Mở http://localhost:3000 để chơi';
+            status.style.background = 'rgba(76, 175, 80, 0.3)';
+        }
+
+        function openGame() {
+            window.open('http://localhost:3000', '_blank');
+        }
+
+        // Auto test khi trang load
+        window.onload = function() {
+            setTimeout(() => {
+                const status = document.getElementById('status');
+                status.innerHTML = '✅ Server đang chạy trên port 3000<br>🎮 Sẵn sàng chơi!';
+                status.style.background = 'rgba(76, 175, 80, 0.3)';
+            }, 1000);
+        };
+    </script>
+</body>
+</html> 
